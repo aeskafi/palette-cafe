@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-outfit);
+  --color-brand-red: #D43A43;
+  --color-brand-red-dark: #9C1F26;
+  --color-brand-cream: #FAF8F5;
+  --color-brand-cream-dark: #F4F0E6;
+  --color-brand-charcoal: #221F1F;
+  --color-brand-charcoal-light: #4A4545;
+  --color-brand-yellow: #F5C846;
+  --color-brand-sage: #5B7065;
+}
+
+:root {
+  --background: #FAF8F5;
+  --foreground: #221F1F;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+/* Custom 3D Book Turn & Page Effects */
+.perspective-container {
+  perspective: 2000px;
+}
+
+.book-container {
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-side {
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.page-side-back {
+  transform: rotateY(180deg);
+}
+
+/* Beautiful Paper Shadows and Textures */
+.paper-texture {
+  background-image: 
+    radial-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.01) 1px, transparent 0);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+}
+
+.paper-shadow-left {
+  box-shadow: -15px 0 35px -10px rgba(0, 0, 0, 0.15),
+              -5px 0 10px -5px rgba(0, 0, 0, 0.1);
+}
+
+.paper-shadow-right {
+  box-shadow: 15px 0 35px -10px rgba(0, 0, 0, 0.15),
+              5px 0 10px -5px rgba(0, 0, 0, 0.1);
+}
+
+.book-spine-shadow {
+  background: linear-gradient(to right, 
+    rgba(0,0,0,0.15) 0%, 
+    rgba(0,0,0,0.02) 20%, 
+    rgba(255,255,255,0.05) 50%, 
+    rgba(0,0,0,0.02) 80%, 
+    rgba(0,0,0,0.15) 100%
+  );
+}
+
+.coffee-steam {
+  animation: steam 4s ease-in-out infinite;
+}
+
+@keyframes steam {
+  0% {
+    transform: translateY(0) scaleX(1) scaleY(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-20px) scaleX(1.2) scaleY(0.9) rotate(3deg);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-40px) scaleX(1.5) scaleY(0.7) rotate(-3deg);
+    opacity: 0;
+  }
+}
+
+/* Hand-drawn sketches style border */
+.sketch-border {
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+}
+
+.sketch-border-thick {
+  border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+  border-width: 3px;
+}
+
+/* Custom Scrollbar for modern touch */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D43A43;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9C1F26;
+}
+
