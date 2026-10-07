@@ -13,7 +13,6 @@ import {
   Sparkles, 
   Plus, 
   Minus, 
-  Info, 
   Clock, 
   Volume2, 
   VolumeX, 
@@ -23,7 +22,6 @@ import {
   Phone, 
   Check, 
   UtensilsCrossed, 
-  Heart,
   RotateCcw
 } from "lucide-react";
 
@@ -36,6 +34,11 @@ import {
   CroissantSketch, 
   CozyPlantSketch 
 } from "./components/Sketches";
+import {
+  playPageFlipSound as playPageFlipSoundHelper,
+  playDingSound as playDingSoundHelper,
+  playClickSound as playClickSoundHelper
+} from "./utils/audio";
 
 export default function Home() {
   // Navigation & Page State
@@ -72,104 +75,9 @@ export default function Home() {
   const trackerIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   // Synth Audio Helpers
-  const playPageFlipSound = () => {
-    if (!soundEnabled || typeof window === 'undefined') return;
-    try {
-      const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
-      const bufferSize = audioCtx.sampleRate * 0.35; // 0.35s
-      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-      const data = buffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        data[i] = Math.random() * 2 - 1;
-      }
-      
-      const noise = audioCtx.createBufferSource();
-      noise.buffer = buffer;
-      
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(600, audioCtx.currentTime);
-      filter.frequency.exponentialRampToValueAtTime(1400, audioCtx.currentTime + 0.25);
-      filter.Q.setValueAtTime(2.0, audioCtx.currentTime);
-      
-      const gain = audioCtx.createGain();
-      gain.gain.setValueAtTime(0, audioCtx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.12, audioCtx.currentTime + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.33);
-      
-      noise.connect(filter);
-      filter.connect(gain);
-      gain.connect(audioCtx.destination);
-      
-      // Pitch rub
-      const osc = audioCtx.createOscillator();
-      const oscGain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(120, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(45, audioCtx.currentTime + 0.3);
-      
-      oscGain.gain.setValueAtTime(0, audioCtx.currentTime);
-      oscGain.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + 0.05);
-      oscGain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.3);
-      
-      osc.connect(oscGain);
-      oscGain.connect(audioCtx.destination);
-      
-      noise.start();
-      osc.start();
-      noise.stop(audioCtx.currentTime + 0.35);
-      osc.stop(audioCtx.currentTime + 0.35);
-    } catch (e) {
-      console.warn("Audio Context error", e);
-    }
-  };
-
-  const playDingSound = () => {
-    if (!soundEnabled || typeof window === 'undefined') return;
-    try {
-      const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(987.77, audioCtx.currentTime); // B5 note
-      osc.frequency.exponentialRampToValueAtTime(493.88, audioCtx.currentTime + 0.6); // B4
-      
-      gain.gain.setValueAtTime(0, audioCtx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.2, audioCtx.currentTime + 0.05);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
-      
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.8);
-    } catch (e) {
-      console.warn("Ding sound failed", e);
-    }
-  };
-
-  const playClickSound = () => {
-    if (!soundEnabled || typeof window === 'undefined') return;
-    try {
-      const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(180, audioCtx.currentTime);
-      
-      gain.gain.setValueAtTime(0, audioCtx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.06, audioCtx.currentTime + 0.01);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
-      
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.08);
-    } catch (e) {
-      console.warn("Click sound failed", e);
-    }
-  };
+  const playPageFlipSound = () => playPageFlipSoundHelper(soundEnabled);
+  const playDingSound = () => playDingSoundHelper(soundEnabled);
+  const playClickSound = () => playClickSoundHelper(soundEnabled);
 
   // Check viewport sizing
   useEffect(() => {
@@ -183,12 +91,16 @@ export default function Home() {
 
   // Update dynamic clock
   useEffect(() => {
-    const timer = setInterval(() => {
+    const updateTime = () => {
       const date = new Date();
       setCurrentTime(date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-    }, 1000);
-    setCurrentTime(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-    return () => clearInterval(timer);
+    };
+    const timer = setInterval(updateTime, 1000);
+    const initialTimer = setTimeout(updateTime, 0);
+    return () => {
+      clearInterval(timer);
+      clearTimeout(initialTimer);
+    };
   }, []);
 
   // Sync mobile page and desktop spreads
@@ -277,15 +189,15 @@ export default function Home() {
 
   const updateCartQuantity = (id: string, size: string | undefined, delta: number) => {
     playClickSound();
-    setCart(prev => {
-      return prev.map(item => {
+    setCart(prev =>
+      prev.flatMap(item => {
         if (item.item.id === id && item.size === size) {
           const newQty = item.quantity + delta;
-          return newQty > 0 ? { ...item, quantity: newQty } : null;
+          return newQty > 0 ? [{ ...item, quantity: newQty }] : [];
         }
-        return item;
-      }).filter(Boolean) as any;
-    });
+        return [item];
+      })
+    );
   };
 
   const subTotal = useMemo(() => {

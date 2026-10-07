@@ -1,36 +1,125 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Palette Café — Interactive Coffee Shop Menu ☕🥐
 
-## Getting Started
+[![Next.js](https://img.shields.io/badge/Next.js-16.2.9-black?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.2.4-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Framer Motion](https://img.shields.io/badge/Framer_Motion-12.0-EA4C89?style=flat-square&logo=framer&logoColor=white)](https://www.framer.com/motion/)
+[![Tests](https://img.shields.io/badge/tests-4%20passed-brightgreen?style=flat-square)](https://github.com/aeskafi/CafeMenu)
+[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
 
-First, run the development server:
+**Palette Café** is an interactive, tactile, booklet-style digital menu designed for modern coffee shops, artisan bakeries, and boutique bistros. It merges editorial print design aesthetics with rich web interactivity, Web Audio synthesizer soundscapes, smooth book-flipping animations, and real-time ordering simulation.
+
+---
+
+## ✨ Features
+
+- **📖 Tactile Booklet Experience:** Dual-page editorial magazine layout on desktop with smooth page-flipping transitions powered by Framer Motion.
+- **🔊 Synthesized Web Audio Soundscapes:** Zero external MP3 dependencies — procedural Web Audio API synthesizers create page-flip parchment rustles, barista counter dings, and haptic clicks.
+- **☕ 5 Curated Menu Collections:**
+  - *Artisanal Brunch:* Quiches, avocado toasts, egg scrambles, breakfast burritos.
+  - *Sweet Desserts:* New York cheesecake, tiramisu, berry pavlova, panna cotta, molten chocolate lava cake.
+  - *Specialty Coffee:* Single-origin house espresso, velvety lattes, cappuccinos, cold brew, affogatos.
+  - *Teas & Infusions:* Ceremonial Uji matcha, spiced chai, loose-leaf earl grey, chamomile calm.
+  - *Fresh Bakeries:* Hand-laminated French croissants, cinnamon rolls, wild blueberry scones, fudgy brownies.
+- **🔍 Instant Search & Tag Filter:** Search across descriptions, calories, prices, and dietary tags (*Vegetarian*, *Vegan*, *Gluten-Free*, *Signature*).
+- **🛒 Interactive Order Flow & Progress Tracker:** Add customized items with size selection and kitchen notes, view live subtotal and tax calculation, and experience order status progression with celebratory canvas confetti.
+- **🌓 Light / Dark Editorial Atmosphere:** Warm parchment café ambiance with instant high-contrast dark room switching.
+- **📱 Responsive Single-Page Reader:** Automatically adapts to a streamlined single-page mobile booklet on phones and tablets.
+
+---
+
+## 🛠️ Technology Stack
+
+- **Framework:** [Next.js 16](https://nextjs.org/) (App Router & Turbopack)
+- **UI Library:** [React 19](https://react.dev/)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **Animations:** [Framer Motion](https://www.framer.com/motion/)
+- **Micro-Interactions:** [canvas-confetti](https://www.npmjs.com/package/canvas-confetti)
+- **Icons:** [Lucide React](https://lucide.dev/)
+- **Audio:** Zero-dependency Web Audio API procedural synthesis
+- **Testing:** Node.js native test runner (`node:test`)
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 20+ (recommended Node.js 22+)
+- npm 10+
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/aeskafi/CafeMenu.git
+cd CafeMenu
+
+# Install dependencies
+npm install
+```
+
+### Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Quality Assurance & Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Run automated tests
+npm test
 
-## Learn More
+# Run ESLint validation
+npm run lint
 
-To learn more about Next.js, take a look at the following resources:
+# Build production bundle
+npm run build
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Start production server
+npm run start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 📁 Repository Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+├── src/
+│   └── app/
+│       ├── components/
+│       │   └── Sketches.tsx    # Hand-drawn SVG illustration vectors
+│       ├── data/
+│       │   └── menu.ts         # Menu items database with nutrition & pricing
+│       ├── utils/
+│       │   └── audio.ts        # Procedural Web Audio API sound synthesizers
+│       ├── globals.css         # Tailwind directives & paper grain textures
+│       ├── layout.tsx          # Root layout & typography
+│       └── page.tsx            # Main interactive booklet application
+├── tests/
+│   └── menu.test.mjs           # Node.js automated test suite
+├── package.json
+├── tsconfig.json
+└── README.md
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## 👤 Author & Curator
+
+**Arham Eskafi (ارحام اسکافی)**
+*Rapid MVP Specialist & Tech Nomad*
+
+- 🌐 Website: [arham.dev](https://arham.dev)
+- 🎥 YouTube: [Walk Cook Live (@walkcooklive)](https://youtube.com/@walkcooklive)
+- 🐙 GitHub: [@aeskafi](https://github.com/aeskafi)
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
